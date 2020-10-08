@@ -1,0 +1,155 @@
+# EvsRecord
+
+
+
+## GetAll
+
+Access to all `EvsRecord` objects in the system.
+
+```
+POST /listpagev1/EvsRecord/_search
+Content-Type: application/x-ndjson
+
+{
+    "query": {
+        "match_all": {}
+    }
+    ,"sort": [ {"name.label": {}}]
+    ,"from": 0
+    ,"size": 50
+}
+```
+
+## GetByPrettyUrlName
+
+Retrieve a single `EvsRecord` with a pretty-url name exactly matching the name parameter.
+
+```
+POST /listpagev1/EvsRecord/_search
+Content-Type: application/x-ndjson
+
+{
+    "query": {
+        "term": {"pretty_url_name": SEARCH_STRING}
+    }
+}
+```
+
+
+## GetByIds
+
+Retrieve a single `EvsRecord` object with a list of c-codes which is includes the list from the ccode parameter.
+
+**NOTE** This version of the method only requires the ccode parameter to be a subset of the record’s codes. The override-name version requires an exact match.
+
+
+```
+POST /listpagev1/EvsRecord/_search
+Content-Type: application/x-ndjson
+
+{
+    "query": {
+        "terms": {"concept_id": [ID_LIST]}
+    }
+}
+}
+```
+
+# OverrideRecord
+
+
+
+## GetAll
+
+Access to all `OverrideRecord` objects in the system.
+
+```
+POST /listpagev1/OverrideRecord/_search
+Content-Type: application/x-ndjson
+
+{
+    "query": {
+        "match_all": {}
+    }
+    ,"sort": [ {"name.label": {}}]
+    ,"from": 0
+    ,"size": 50
+}
+```
+
+## GetByPrettyUrlName
+
+Retrieve a single `OverrideRecord` with a pretty-url name exactly matching the name parameter.
+
+```
+POST /listpagev1/OverrideRecord/_search
+Content-Type: application/x-ndjson
+
+{
+    "query": {
+        "term": {"pretty_url_name": SEARCH_STRING}
+    }
+}
+```
+
+
+## GetByIds
+
+Retrieve a single OverrideRecord object with a list of c-codes exactly matching the list of in the ccode parameter. Note that this version of the method requires the ccode parameter to be an exact match for the record’s codes. The evs-name version allows for a subset match.
+
+**NOTE:** The `ID_LIST` value is a list of ccode values which are sorted into ascending order and concatenated with comma separators to form a unique ID string.  (e.g. `"C114967,C114964,C114972,C114963"`)
+
+```
+POST /listpagev1/OverrideRecord/_search
+Content-Type: application/x-ndjson
+
+{
+    "query": {
+        "term": {"unique_id": ID_LIST}
+    }
+}
+```
+
+# LabelInformation
+
+
+
+## GetAll
+
+Access to all `LabelInformation` objects in the system.
+
+```
+POST /listpagev1/LabelInformation/_search
+Content-Type: application/x-ndjson
+
+{
+    "query": {
+        "match_all": {}
+    }
+    ,"sort": [ {"label": {}}]
+    ,"from": 0
+    ,"size": 20
+}
+```
+
+## Get
+
+Look up a `LabelInformation` by matching the input name against either the pretty-url name or the identifier field.
+
+**NOTE:** The same search value is specified twice, because it's a "_should_" (i.e. Logical OR).
+
+```
+POST /listpagev1/LabelInformation/_search
+Content-Type: application/x-ndjson
+
+{
+    "query": {
+        "bool": {
+            "should": [
+                {"term": {"pretty_url_name": SEARCH_STRING}},
+                {"term": {"id_string": SEARCH_STRING}}
+            ]
+        }
+    }
+}
+```
