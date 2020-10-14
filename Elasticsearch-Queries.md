@@ -7,12 +7,15 @@
 Access to all `EvsRecord` objects in the system.
 
 ```
-POST /listpagev1/EvsRecord/_search
+POST /listinginfov1/ListingInfo/_search
 Content-Type: application/x-ndjson
 
 {
     "query": {
-        "match_all": {}
+        "bool": {
+            "must": {"term": {"type": "EvsRecord"}},
+            "must_not": {"term": {"type": "OverrideRecord"}}
+        }
     }
     ,"sort": [ {"name.label": {}}]
     ,"from": 0
@@ -64,12 +67,15 @@ Content-Type: application/x-ndjson
 Access to all `OverrideRecord` objects in the system.
 
 ```
-POST /listpagev1/OverrideRecord/_search
+POST /listinginfov1/ListingInfo/_search
 Content-Type: application/x-ndjson
 
 {
     "query": {
-        "match_all": {}
+        "bool": {
+            "must": {"term": {"type": "OverrideRecord"}},
+            "must_not": {"term": {"type": "EvsRecord"}}
+        }
     }
     ,"sort": [ {"name.label": {}}]
     ,"from": 0
