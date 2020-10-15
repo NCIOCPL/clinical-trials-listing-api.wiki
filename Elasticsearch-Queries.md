@@ -47,8 +47,7 @@ Content-Type: application/x-ndjson
 
 Retrieve a single `EvsRecord` object with a list of c-codes which is includes the list from the ccode parameter.
 
-**NOTE** This version of the method only requires the ccode parameter to be a subset of the record’s codes. The override-name version requires an exact match.
-
+**NOTE** The `ID_LIST` parameter is an _array_ of c-codes. The EvsRecord version of the method only requires a subset of the record’s codes.
 
 ```
 POST //listinginfov1/ListingInfo/_search
