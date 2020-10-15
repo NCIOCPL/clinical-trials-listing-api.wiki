@@ -1,7 +1,6 @@
 # EvsRecord
 
 
-
 ## GetAll
 
 Access to all `EvsRecord` objects in the system.
@@ -28,12 +27,17 @@ Content-Type: application/x-ndjson
 Retrieve a single `EvsRecord` with a pretty-url name exactly matching the name parameter.
 
 ```
-POST /listpagev1/EvsRecord/_search
+POST /listinginfov1/ListingInfo/_search
 Content-Type: application/x-ndjson
 
 {
     "query": {
-        "term": {"pretty_url_name": SEARCH_STRING}
+        "bool": {
+            "must": [
+                {"term": {"pretty_url_name": SEARCH_STRING} },
+                {"term": {"type": "EvsRecord"} }
+            ]
+        }
     }
 }
 ```
@@ -47,14 +51,18 @@ Retrieve a single `EvsRecord` object with a list of c-codes which is includes th
 
 
 ```
-POST /listpagev1/EvsRecord/_search
+POST //listinginfov1/ListingInfo/_search
 Content-Type: application/x-ndjson
 
 {
     "query": {
-        "terms": {"concept_id": [ID_LIST]}
+        "bool": {
+            "must": [
+                {"terms": {"concept_id": [ID_LIST]}},
+                {"term": {"type": "EvsRecord"}}
+            ]
+        }
     }
-}
 }
 ```
 
