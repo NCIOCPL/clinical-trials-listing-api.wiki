@@ -95,12 +95,17 @@ Content-Type: application/x-ndjson
 Retrieve a single `OverrideRecord` with a pretty-url name exactly matching the name parameter.
 
 ```
-POST /listpagev1/OverrideRecord/_search
+POST /listinginfov1/ListingInfo/_search
 Content-Type: application/x-ndjson
 
 {
     "query": {
-        "term": {"pretty_url_name": SEARCH_STRING}
+        "bool": {
+            "must": [
+                {"term": {"pretty_url_name": SEARCH_STRING} },
+                {"term": {"type": "OverrideRecord"} }
+            ]
+        }
     }
 }
 ```
@@ -110,7 +115,8 @@ Content-Type: application/x-ndjson
 
 Retrieve a single OverrideRecord object with a list of c-codes exactly matching the list of in the ccode parameter. Note that this version of the method requires the ccode parameter to be an exact match for the record’s codes. The evs-name version allows for a subset match.
 
-**NOTE:** The `ID_LIST` value is a list of ccode values which are sorted into ascending order and concatenated with comma separators to form a unique ID string.  (e.g. `"C114967,C114964,C114972,C114963"`)
+
+**NOTE:** The `ID_LIST_STRING` value is a list of ccode values which are sorted into ascending order and concatenated with comma separators to form a unique ID string.  (e.g. `"C114967,C114964,C114972,C114963"`)  This is **NOT** an array, though it likely comes from one.
 
 ```
 POST /listpagev1/OverrideRecord/_search
@@ -118,7 +124,17 @@ Content-Type: application/x-ndjson
 
 {
     "query": {
-        "term": {"unique_id": ID_LIST}
+        "bool": {
+            "must": [
+                {"term": {"unique_id": ID_LIST_STRING}},
+                {"term": {"type": "OverrideRecord"} }
+            ]
+        }
+    }
+}
+{
+    "query": {
+        "term": {"unique_id":}
     }
 }
 ```
