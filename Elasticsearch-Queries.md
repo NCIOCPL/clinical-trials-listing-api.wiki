@@ -168,7 +168,7 @@ Look up a `LabelInformation` by matching the input name against either the prett
 **NOTE:** The same search value is specified twice, because it's a "_should_" (i.e. Logical OR).
 
 ```
-POST /listpagev1/LabelInformation/_search
+POST /labelinformationv1/LabelInformation/_search
 Content-Type: application/x-ndjson
 
 {
