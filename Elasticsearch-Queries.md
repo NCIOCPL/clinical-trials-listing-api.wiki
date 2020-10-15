@@ -148,7 +148,7 @@ Content-Type: application/x-ndjson
 Access to all `LabelInformation` objects in the system.
 
 ```
-POST /listpagev1/LabelInformation/_search
+POST /labelinformationv1/LabelInformation/_search
 Content-Type: application/x-ndjson
 
 {
