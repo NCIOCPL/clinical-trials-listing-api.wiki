@@ -1,73 +1,4 @@
-# EvsRecord
-
-
-## GetAll
-
-Access to all `EvsRecord` objects in the system.
-
-```
-POST /listinginfov1/ListingInfo/_search
-Content-Type: application/x-ndjson
-
-{
-    "query": {
-        "bool": {
-            "must": {"term": {"type": "EvsRecord"}},
-            "must_not": {"term": {"type": "OverrideRecord"}}
-        }
-    }
-    ,"sort": [ {"name.label": {}}]
-    ,"from": 0
-    ,"size": 50
-}
-```
-
-## GetByPrettyUrlName
-
-Retrieve a single `EvsRecord` with a pretty-url name exactly matching the name parameter.
-
-```
-POST /listinginfov1/ListingInfo/_search
-Content-Type: application/x-ndjson
-
-{
-    "query": {
-        "bool": {
-            "must": [
-                {"term": {"pretty_url_name": SEARCH_STRING} },
-                {"term": {"type": "EvsRecord"} }
-            ]
-        }
-    }
-}
-```
-
-
-## GetByIds
-
-Retrieve a single `EvsRecord` object with a list of c-codes which is includes the list from the ccode parameter.
-
-**NOTE** The `ID_LIST` parameter is an _array_ of c-codes. The EvsRecord version of the method only requires a subset of the record’s codes.
-
-```
-POST //listinginfov1/ListingInfo/_search
-Content-Type: application/x-ndjson
-
-{
-    "query": {
-        "bool": {
-            "must": [
-                {"terms": {"concept_id": [ID_LIST]}},
-                {"term": {"type": "EvsRecord"}}
-            ]
-        }
-    }
-}
-```
-
 # OverrideRecord
-
-
 
 ## GetAll
 
@@ -79,10 +10,7 @@ Content-Type: application/x-ndjson
 
 {
     "query": {
-        "bool": {
-            "must": {"term": {"type": "OverrideRecord"}},
-            "must_not": {"term": {"type": "EvsRecord"}}
-        }
+        "match_all": {}
     }
     ,"sort": [ {"name.label": {}}]
     ,"from": 0
