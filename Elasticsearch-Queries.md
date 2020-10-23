@@ -1,8 +1,8 @@
-# OverrideRecord
+# ListingInfo
 
 ## GetAll
 
-Access to all `OverrideRecord` objects in the system.
+Access to all `ListingInfo` objects in the system.
 
 ```
 POST /listinginfov1/ListingInfo/_search
@@ -20,7 +20,7 @@ Content-Type: application/x-ndjson
 
 ## GetByPrettyUrlName
 
-Retrieve a single `OverrideRecord` with a pretty-url name exactly matching the name parameter.
+Retrieve a single `ListingInfo ` with a pretty-url name exactly matching the name parameter.
 
 ```
 POST /listinginfov1/ListingInfo/_search
@@ -30,8 +30,7 @@ Content-Type: application/x-ndjson
     "query": {
         "bool": {
             "must": [
-                {"term": {"pretty_url_name": SEARCH_STRING} },
-                {"term": {"type": "OverrideRecord"} }
+                {"term": {"pretty_url_name": SEARCH_STRING} }
             ]
         }
     }
