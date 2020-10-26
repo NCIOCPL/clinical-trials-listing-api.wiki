@@ -40,28 +40,25 @@ Content-Type: application/x-ndjson
 
 ## GetByIds
 
-Retrieve a single OverrideRecord object with a list of c-codes exactly matching the list of in the ccode parameter. Note that this version of the method requires the ccode parameter to be an exact match for the record’s codes. The evs-name version allows for a subset match.
+Retrieve ListingInfo objects based on their c-codes. If a ListingInfo document is found with all of its c-codes matching all of the requested c-codes, it will be returned. If any ListingInfo objects are found such that the requested list of c-codes is a subset of the object's c-codes, then those objects will also be returned.
 
+In practice, the only values returned should be the overridden version of the EVS record (if one exists), and the record which was overridden.
 
-**NOTE:** The `ID_LIST_STRING` value is a list of ccode values which are sorted into ascending order and concatenated with comma separators to form a unique ID string.  (e.g. `"C114967,C114964,C114972,C114963"`)  This is **NOT** an array, though it likely comes from one.
+NOTE: The `UNIQUE_ID_STRING` value is a list of the requested c-code values, sorted into ascending order and concatenated with comma separators.
+The `ID_LIST` value is an array of the same requested c-code values.
 
 ```
-POST /listpagev1/OverrideRecord/_search
+POST /listpagev1/ListingInfo/_search
 Content-Type: application/x-ndjson
 
 {
     "query": {
         "bool": {
-            "must": [
-                {"term": {"unique_id": ID_LIST_STRING}},
-                {"term": {"type": "OverrideRecord"} }
+            "should": [
+                {"term": {"unique_id": UNIQUE_ID_STRING}},
+                {"terms": {"concept_id": [ID_LIST]} }
             ]
         }
-    }
-}
-{
-    "query": {
-        "term": {"unique_id":}
     }
 }
 ```
