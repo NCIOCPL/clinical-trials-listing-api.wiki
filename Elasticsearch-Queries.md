@@ -31,7 +31,7 @@ Content-Type: application/x-ndjson
 
 {
     "query": {
-        {"terms": {"concept_id": [ID_LIST]} }
+        "terms": {"concept_id": [ID_LIST]}
     }
 }
 ```
