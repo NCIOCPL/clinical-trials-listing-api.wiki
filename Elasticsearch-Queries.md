@@ -31,11 +31,6 @@ Content-Type: application/x-ndjson
 
 {
     "query": {
-        "terms": {"concept_id": [ID_LIST]}
-    }
-}
-{
-    "query": {
         "terms_set": {
             "concept_id": {
                 "terms": [ID_LIST],
