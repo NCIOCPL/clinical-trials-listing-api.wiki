@@ -5,7 +5,7 @@
 Retrieve a single `ListingInfo ` with a pretty-url name exactly matching the name parameter.
 
 ```
-POST /listpagev1/ListingInfo/_search
+POST /listpagev1/_search
 Content-Type: application/x-ndjson
 
 {
@@ -26,7 +26,7 @@ NOTE: The `UNIQUE_ID_STRING` value is a list of the requested c-code values, sor
 The `ID_LIST` value is an array of the same requested c-code values.
 
 ```
-POST /listpagev1/ListingInfo/_search
+POST /listpagev1/_search
 Content-Type: application/x-ndjson
 
 {
@@ -34,10 +34,23 @@ Content-Type: application/x-ndjson
         "terms": {"concept_id": [ID_LIST]}
     }
 }
+{
+    "query": {
+        "terms_set": {
+            "concept_id": {
+                "terms": [ID_LIST],
+                "minimum_should_match_script": {
+                    "source": "params.num_terms"
+                }
+            }
+        }
+        
+    }
+}
 ```
 
-# LabelInformation
 
+# LabelInformation
 
 
 ## Get
@@ -47,7 +60,7 @@ Look up a `LabelInformation` by matching the input name against either the prett
 **NOTE:** The same search value is specified twice, because it's a "_should_" (i.e. Logical OR).
 
 ```
-POST /labelinformationv1/LabelInformation/_search
+POST /labelinformationv1/_search
 Content-Type: application/x-ndjson
 
 {
